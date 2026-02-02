@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Components — eBay Helper Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       DESIGN TOKENS
+       ═══════════════════════════════════════════════════════════════════════ */
+    :root {
+      --primitive-obsidian-950: #08080c;
+      --primitive-obsidian-900: #0d0d14;
+      --primitive-obsidian-850: #12121c;
+      --primitive-obsidian-800: #181822;
+      --primitive-obsidian-750: #1e1e2a;
+      --primitive-obsidian-700: #252532;
+      --primitive-obsidian-600: #32324a;
+      --primitive-obsidian-500: #484868;
+      --primitive-obsidian-400: #6a6a8a;
+      --primitive-obsidian-300: #9090a8;
+      --primitive-obsidian-200: #b8b8c8;
+      --primitive-obsidian-100: #dcdce8;
+      --primitive-obsidian-50: #f0f0f6;
+
+      --primitive-violet-900: #2d1b4e;
+      --primitive-violet-800: #3d2468;
+      --primitive-violet-700: #4f2d85;
+      --primitive-violet-600: #6038a2;
+      --primitive-violet-500: #7c4dbd;
+      --primitive-violet-400: #9466d4;
+      --primitive-violet-300: #ae85e4;
+
+      --color-bg-base: var(--primitive-obsidian-950);
+      --color-bg-surface: var(--primitive-obsidian-850);
+      --color-bg-card: var(--primitive-obsidian-800);
+      --color-bg-input: var(--primitive-obsidian-800);
+      --color-bg-input-focus: var(--primitive-obsidian-750);
+      --color-text-primary: var(--primitive-obsidian-50);
+      --color-text-secondary: var(--primitive-obsidian-300);
+      --color-text-tertiary: var(--primitive-obsidian-400);
+      --color-text-muted: var(--primitive-obsidian-500);
+      --color-border-subtle: rgba(255, 255, 255, 0.04);
+      --color-border-default: rgba(255, 255, 255, 0.08);
+      --color-border-strong: rgba(255, 255, 255, 0.12);
+
+      --feedback-success: #48bb78;
+      --feedback-warning: #ecc94b;
+      --feedback-error: #fc8181;
+
+      --font-family-display: 'Outfit', system-ui, sans-serif;
+      --font-family-body: 'DM Sans', system-ui, sans-serif;
+      --font-family-mono: 'JetBrains Mono', monospace;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+      --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+
+      --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BASE STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family-body);
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: var(--space-8);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(96, 56, 162, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(79, 45, 133, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page-header {
+      max-width: 800px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .page-title {
+      font-family: var(--font-family-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+      background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--primitive-violet-300) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-description {
+      color: var(--color-text-secondary);
+      font-size: 1.125rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SECTION STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+    .component-section {
+      max-width: 800px;
+      margin: 0 auto var(--space-12);
+      background: var(--color-bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: var(--space-5) var(--space-6);
+      border-bottom: 1px solid var(--color-border-subtle);
+      background: var(--color-bg-card);
+    }
+
+    .section-title {
+      font-family: var(--font-family-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .section-subtitle {
+      color: var(--color-text-tertiary);
+      font-size: 0.875rem;
+    }
+
+    .section-content {
+      padding: var(--space-6);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FORM LAYOUT
+       ═══════════════════════════════════════════════════════════════════════ */
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LABEL
+       ═══════════════════════════════════════════════════════════════════════ */
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .form-label--required::after {
+      content: '*';
+      color: var(--feedback-error);
+      margin-left: var(--space-1);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+      margin-top: var(--space-1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TEXT INPUT
+       ═══════════════════════════════════════════════════════════════════════ */
+    .input {
+      display: block;
+      width: 100%;
+      height: 2.5rem;
+      padding: 0 var(--space-3);
+      font-family: var(--font-family-body);
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-input);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .input:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--primitive-violet-500);
+      background: var(--color-bg-input-focus);
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    .input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Input sizes */
+    .input--sm { height: 2rem; font-size: 0.8125rem; }
+    .input--lg { height: 3rem; font-size: 1rem; padding: 0 var(--space-4); }
+
+    /* Input states */
+    .input--error {
+      border-color: var(--feedback-error);
+    }
+
+    .input--error:focus {
+      box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.15);
+    }
+
+    .input--success {
+      border-color: var(--feedback-success);
+    }
+
+    /* Input with icon */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper .input {
+      padding-left: 2.5rem;
+    }
+
+    .input-wrapper__icon {
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      pointer-events: none;
+    }
+
+    .input-wrapper__icon svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .input-wrapper--right .input {
+      padding-left: var(--space-3);
+      padding-right: 2.5rem;
+    }
+
+    .input-wrapper--right .input-wrapper__icon {
+      left: auto;
+      right: var(--space-3);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TEXTAREA
+       ═══════════════════════════════════════════════════════════════════════ */
+    .textarea {
+      display: block;
+      width: 100%;
+      min-height: 6rem;
+      padding: var(--space-3);
+      font-family: var(--font-family-body);
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-input);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      resize: vertical;
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .textarea::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .textarea:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    .textarea:focus {
+      outline: none;
+      border-color: var(--primitive-violet-500);
+      background: var(--color-bg-input-focus);
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SELECT
+       ═══════════════════════════════════════════════════════════════════════ */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select {
+      display: block;
+      width: 100%;
+      height: 2.5rem;
+      padding: 0 2.5rem 0 var(--space-3);
+      font-family: var(--font-family-body);
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-input);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      appearance: none;
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .select:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    .select:focus {
+      outline: none;
+      border-color: var(--primitive-violet-500);
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    .select-wrapper::after {
+      content: '';
+      position: absolute;
+      right: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--color-text-tertiary);
+      pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CHECKBOX & RADIO
+       ═══════════════════════════════════════════════════════════════════════ */
+    .checkbox-group,
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .checkbox,
+    .radio {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+    }
+
+    .checkbox__input,
+    .radio__input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .checkbox__box {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 150ms var(--ease-smooth);
+      flex-shrink: 0;
+    }
+
+    .checkbox__box svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      color: white;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 150ms var(--ease-smooth);
+    }
+
+    .checkbox__input:checked + .checkbox__box {
+      background: var(--primitive-violet-600);
+      border-color: var(--primitive-violet-600);
+    }
+
+    .checkbox__input:checked + .checkbox__box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .checkbox__input:focus + .checkbox__box {
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    .radio__circle {
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid var(--color-border-strong);
+      border-radius: 50%;
+      background: var(--color-bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 150ms var(--ease-smooth);
+      flex-shrink: 0;
+    }
+
+    .radio__circle::after {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 150ms var(--ease-smooth);
+    }
+
+    .radio__input:checked + .radio__circle {
+      background: var(--primitive-violet-600);
+      border-color: var(--primitive-violet-600);
+    }
+
+    .radio__input:checked + .radio__circle::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .radio__input:focus + .radio__circle {
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    .checkbox__label,
+    .radio__label {
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TOGGLE SWITCH
+       ═══════════════════════════════════════════════════════════════════════ */
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+    }
+
+    .toggle__input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle__track {
+      width: 2.75rem;
+      height: 1.5rem;
+      background: var(--primitive-obsidian-700);
+      border-radius: 9999px;
+      position: relative;
+      transition: background 200ms var(--ease-smooth);
+      flex-shrink: 0;
+    }
+
+    .toggle__thumb {
+      position: absolute;
+      top: 0.1875rem;
+      left: 0.1875rem;
+      width: 1.125rem;
+      height: 1.125rem;
+      background: var(--color-text-tertiary);
+      border-radius: 50%;
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .toggle__input:checked + .toggle__track {
+      background: var(--primitive-violet-600);
+    }
+
+    .toggle__input:checked + .toggle__track .toggle__thumb {
+      left: calc(100% - 1.3125rem);
+      background: white;
+    }
+
+    .toggle__input:focus + .toggle__track {
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+    }
+
+    .toggle__label {
+      font-size: 0.9375rem;
+      color: var(--color-text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RANGE SLIDER
+       ═══════════════════════════════════════════════════════════════════════ */
+    .range {
+      width: 100%;
+      height: 0.375rem;
+      background: var(--primitive-obsidian-700);
+      border-radius: 9999px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .range::-webkit-slider-thumb {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      background: var(--primitive-violet-500);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 150ms var(--ease-smooth);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .range::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background: var(--primitive-violet-400);
+    }
+
+    .range:focus {
+      outline: none;
+    }
+
+    .range:focus::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.25), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-2);
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FILE UPLOAD
+       ═══════════════════════════════════════════════════════════════════════ */
+    .file-upload {
+      border: 2px dashed var(--color-border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      cursor: pointer;
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .file-upload:hover {
+      border-color: var(--primitive-violet-500);
+      background: rgba(124, 77, 189, 0.05);
+    }
+
+    .file-upload__icon {
+      width: 3rem;
+      height: 3rem;
+      margin: 0 auto var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-lg);
+      background: var(--primitive-obsidian-750);
+      color: var(--color-text-tertiary);
+    }
+
+    .file-upload:hover .file-upload__icon {
+      background: rgba(124, 77, 189, 0.15);
+      color: var(--primitive-violet-400);
+    }
+
+    .file-upload__icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .file-upload__title {
+      font-family: var(--font-family-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .file-upload__title span {
+      color: var(--primitive-violet-400);
+    }
+
+    .file-upload__subtitle {
+      font-size: 0.8125rem;
+      color: var(--color-text-tertiary);
+    }
+
+    .file-upload input {
+      display: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FORM ERROR MESSAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+    .form-error {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.8125rem;
+      color: var(--feedback-error);
+      margin-top: var(--space-2);
+    }
+
+    .form-error svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SEARCH INPUT
+       ═══════════════════════════════════════════════════════════════════════ */
+    .search-input {
+      position: relative;
+    }
+
+    .search-input .input {
+      padding-left: 2.75rem;
+      padding-right: 2.5rem;
+      border-radius: 9999px;
+    }
+
+    .search-input__icon {
+      position: absolute;
+      left: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+    }
+
+    .search-input__icon svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .search-input__clear {
+      position: absolute;
+      right: var(--space-2);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.75rem;
+      height: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-radius: 50%;
+      transition: all 150ms var(--ease-smooth);
+    }
+
+    .search-input__clear:hover {
+      background: var(--primitive-obsidian-700);
+      color: var(--color-text-secondary);
+    }
+
+    .search-input__clear svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      body { padding: var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 class="page-title">Form Components</h1>
+    <p class="page-description">Input components for building accessible, elegant forms.</p>
+  </header>
+
+  <!-- Text Inputs -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Text Inputs</h2>
+      <p class="section-subtitle">Standard text input fields with various states</p>
+    </header>
+    <div class="section-content">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label form-label--required">Item Title</label>
+          <input type="text" class="input" placeholder="Enter item title...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">SKU</label>
+          <input type="text" class="input" value="SKU-2847591" style="font-family: var(--font-family-mono);">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price</label>
+          <div class="input-wrapper">
+            <span class="input-wrapper__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <input type="number" class="input" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input type="number" class="input" value="1" min="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email (Error State)</label>
+        <input type="email" class="input input--error" value="invalid-email">
+        <div class="form-error">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Please enter a valid email address
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Disabled Input</label>
+        <input type="text" class="input" value="Cannot edit this field" disabled>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Input -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Search Input</h2>
+      <p class="section-subtitle">Specialized input for search functionality</p>
+    </header>
+    <div class="section-content">
+      <div class="search-input">
+        <span class="search-input__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </span>
+        <input type="search" class="input" placeholder="Search listings...">
+        <button class="search-input__clear">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Textarea -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Textarea</h2>
+      <p class="section-subtitle">Multi-line text input for descriptions</p>
+    </header>
+    <div class="section-content">
+      <div class="form-group">
+        <label class="form-label form-label--required">Item Description</label>
+        <textarea class="textarea" placeholder="Describe your item in detail..."></textarea>
+        <span class="form-hint">Include condition, dimensions, and any defects</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Select -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Select Dropdown</h2>
+      <p class="section-subtitle">Single selection from predefined options</p>
+    </header>
+    <div class="section-content">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="select-wrapper">
+            <select class="select">
+              <option value="">Select a category...</option>
+              <option value="electronics">Electronics</option>
+              <option value="clothing">Clothing & Apparel</option>
+              <option value="home">Home & Garden</option>
+              <option value="toys">Toys & Hobbies</option>
+              <option value="sports">Sports & Outdoors</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Condition</label>
+          <div class="select-wrapper">
+            <select class="select">
+              <option value="new">New</option>
+              <option value="like-new">Like New</option>
+              <option value="good">Used - Good</option>
+              <option value="fair">Used - Fair</option>
+              <option value="parts">For Parts</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkbox & Radio -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Checkbox & Radio</h2>
+      <p class="section-subtitle">Selection controls for single or multiple choices</p>
+    </header>
+    <div class="section-content">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Listing Options</label>
+          <div class="checkbox-group">
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input" checked>
+              <span class="checkbox__box">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="checkbox__label">Accept returns</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input">
+              <span class="checkbox__box">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="checkbox__label">Free shipping</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" class="checkbox__input" checked>
+              <span class="checkbox__box">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="checkbox__label">International shipping</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Listing Format</label>
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="format" class="radio__input" checked>
+              <span class="radio__circle"></span>
+              <span class="radio__label">Fixed Price</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="format" class="radio__input">
+              <span class="radio__circle"></span>
+              <span class="radio__label">Auction</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="format" class="radio__input">
+              <span class="radio__circle"></span>
+              <span class="radio__label">Best Offer</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toggle Switch -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Toggle Switch</h2>
+      <p class="section-subtitle">Binary on/off controls</p>
+    </header>
+    <div class="section-content">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <label class="toggle">
+          <input type="checkbox" class="toggle__input" checked>
+          <span class="toggle__track">
+            <span class="toggle__thumb"></span>
+          </span>
+          <span class="toggle__label">Email notifications</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" class="toggle__input">
+          <span class="toggle__track">
+            <span class="toggle__thumb"></span>
+          </span>
+          <span class="toggle__label">Auto-relist items</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" class="toggle__input" checked>
+          <span class="toggle__track">
+            <span class="toggle__thumb"></span>
+          </span>
+          <span class="toggle__label">Show item as featured</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Range Slider -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Range Slider</h2>
+      <p class="section-subtitle">Numeric value selection within a range</p>
+    </header>
+    <div class="section-content">
+      <div class="form-group">
+        <label class="form-label">Price Range Filter</label>
+        <input type="range" class="range" min="0" max="1000" value="500">
+        <div class="range-values">
+          <span>$0</span>
+          <span>$500</span>
+          <span>$1000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- File Upload -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">File Upload</h2>
+      <p class="section-subtitle">Drag and drop or click to upload files</p>
+    </header>
+    <div class="section-content">
+      <label class="file-upload">
+        <input type="file" multiple accept="image/*">
+        <div class="file-upload__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="file-upload__title">
+          <span>Click to upload</span> or drag and drop
+        </div>
+        <div class="file-upload__subtitle">PNG, JPG up to 10MB each</div>
+      </label>
+    </div>
+  </section>
+
+  <!-- Input Sizes -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Input Sizes</h2>
+      <p class="section-subtitle">Three size variants for different contexts</p>
+    </header>
+    <div class="section-content">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <div class="form-group">
+          <label class="form-label">Small (32px)</label>
+          <input type="text" class="input input--sm" placeholder="Small input...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Medium (40px) — Default</label>
+          <input type="text" class="input" placeholder="Medium input...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Large (48px)</label>
+          <input type="text" class="input input--lg" placeholder="Large input...">
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

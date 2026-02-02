@@ -1,0 +1,135 @@
+.form-group {
+  margin-bottom: var(--space-5);
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.form-label-required::after {
+  content: '*';
+  color: var(--color-feedback-error);
+  margin-left: var(--space-1);
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-1);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 var(--space-3);
+  font-family: var(--font-family-body);
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  transition: all 200ms var(--ease-smooth);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primitive-violet-500);
+  background: var(--color-bg-input-focus);
+  box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.15);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input sizes */
+.input-sm {
+  height: 2rem;
+  font-size: 0.8125rem;
+}
+
+.input-lg {
+  height: 3rem;
+  font-size: 1rem;
+  padding: 0 var(--space-4);
+}
+
+/* Input states */
+.input-error {
+  border-color: var(--color-feedback-error);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.15);
+}
+
+/* Input with icon */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper .input {
+  padding-left: 2.5rem;
+}
+
+.input-wrapper-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-wrapper-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.input-wrapper-right .input {
+  padding-left: var(--space-3);
+  padding-right: 2.5rem;
+}
+
+.input-wrapper-right .input-wrapper-icon {
+  left: auto;
+  right: var(--space-3);
+}
+
+/* Form error */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--color-feedback-error);
+  margin-top: var(--space-2);
+}
+
+.form-error svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}

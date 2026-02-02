@@ -1,0 +1,312 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * EBAY HELPER — DESIGN TOKENS
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * A sophisticated dark-mode design system inspired by premium media interfaces.
+ * Aesthetic: "Obsidian Luxe" — deep, immersive darkness with violet luminescence
+ *
+ * Token Architecture:
+ * ├── Primitive Tokens (raw values)
+ * ├── Semantic Tokens (contextual meaning)
+ * └── Component Tokens (specific use cases)
+ */
+
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     PRIMITIVE TOKENS — Raw Color Palette
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Obsidian Scale — Deep blacks with subtle blue undertones */
+  --primitive-obsidian-950: #08080c;
+  --primitive-obsidian-900: #0d0d14;
+  --primitive-obsidian-850: #12121c;
+  --primitive-obsidian-800: #181822;
+  --primitive-obsidian-750: #1e1e2a;
+  --primitive-obsidian-700: #252532;
+  --primitive-obsidian-600: #32324a;
+  --primitive-obsidian-500: #484868;
+  --primitive-obsidian-400: #6a6a8a;
+  --primitive-obsidian-300: #9090a8;
+  --primitive-obsidian-200: #b8b8c8;
+  --primitive-obsidian-100: #dcdce8;
+  --primitive-obsidian-50: #f0f0f6;
+
+  /* Violet Luminance — Accent glow spectrum */
+  --primitive-violet-900: #2d1b4e;
+  --primitive-violet-800: #3d2468;
+  --primitive-violet-700: #4f2d85;
+  --primitive-violet-600: #6038a2;
+  --primitive-violet-500: #7c4dbd;
+  --primitive-violet-400: #9466d4;
+  --primitive-violet-300: #ae85e4;
+  --primitive-violet-200: #c9a8f0;
+  --primitive-violet-100: #e4d4f8;
+
+  /* Accent Companions */
+  --primitive-teal-500: #38b2ac;
+  --primitive-teal-400: #4fd1c5;
+  --primitive-rose-500: #ed64a6;
+  --primitive-rose-400: #f687b3;
+  --primitive-amber-500: #ed8936;
+  --primitive-amber-400: #f6ad55;
+
+  /* Functional Colors */
+  --primitive-success: #48bb78;
+  --primitive-warning: #ecc94b;
+  --primitive-error: #fc8181;
+  --primitive-info: #63b3ed;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     SEMANTIC TOKENS — Contextual Application
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Backgrounds */
+  --color-bg-base: var(--primitive-obsidian-950);
+  --color-bg-elevated: var(--primitive-obsidian-900);
+  --color-bg-surface: var(--primitive-obsidian-850);
+  --color-bg-card: var(--primitive-obsidian-800);
+  --color-bg-card-hover: var(--primitive-obsidian-750);
+  --color-bg-input: var(--primitive-obsidian-800);
+  --color-bg-input-focus: var(--primitive-obsidian-750);
+  --color-bg-overlay: rgba(8, 8, 12, 0.85);
+  --color-bg-scrim: rgba(8, 8, 12, 0.6);
+
+  /* Foregrounds / Text */
+  --color-text-primary: var(--primitive-obsidian-50);
+  --color-text-secondary: var(--primitive-obsidian-300);
+  --color-text-tertiary: var(--primitive-obsidian-400);
+  --color-text-muted: var(--primitive-obsidian-500);
+  --color-text-disabled: var(--primitive-obsidian-600);
+  --color-text-inverse: var(--primitive-obsidian-950);
+  --color-text-accent: var(--primitive-violet-300);
+
+  /* Borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-border-default: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-border-focus: var(--primitive-violet-500);
+  --color-border-accent: var(--primitive-violet-600);
+
+  /* Interactive States */
+  --color-interactive-primary: var(--primitive-violet-600);
+  --color-interactive-primary-hover: var(--primitive-violet-500);
+  --color-interactive-primary-active: var(--primitive-violet-700);
+  --color-interactive-secondary: var(--primitive-obsidian-700);
+  --color-interactive-secondary-hover: var(--primitive-obsidian-600);
+
+  /* Feedback Colors */
+  --color-feedback-success: var(--primitive-success);
+  --color-feedback-warning: var(--primitive-warning);
+  --color-feedback-error: var(--primitive-error);
+  --color-feedback-info: var(--primitive-info);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     TYPOGRAPHY TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Font Families */
+  --font-family-display: 'Outfit', 'SF Pro Display', system-ui, sans-serif;
+  --font-family-body: 'DM Sans', 'SF Pro Text', system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Font Sizes — Modular scale (1.25 ratio) */
+  --font-size-2xs: 0.64rem;   /* 10.24px */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-md: 1.125rem;   /* 18px */
+  --font-size-lg: 1.25rem;    /* 20px */
+  --font-size-xl: 1.5rem;     /* 24px */
+  --font-size-2xl: 1.875rem;  /* 30px */
+  --font-size-3xl: 2.25rem;   /* 36px */
+  --font-size-4xl: 3rem;      /* 48px */
+  --font-size-5xl: 3.75rem;   /* 60px */
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Heights */
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --line-height-loose: 1.8;
+
+  /* Letter Spacing */
+  --letter-spacing-tighter: -0.03em;
+  --letter-spacing-tight: -0.015em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     SPACING TOKENS — 4px base unit
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;  /* 2px */
+  --space-1: 0.25rem;     /* 4px */
+  --space-1-5: 0.375rem;  /* 6px */
+  --space-2: 0.5rem;      /* 8px */
+  --space-2-5: 0.625rem;  /* 10px */
+  --space-3: 0.75rem;     /* 12px */
+  --space-4: 1rem;        /* 16px */
+  --space-5: 1.25rem;     /* 20px */
+  --space-6: 1.5rem;      /* 24px */
+  --space-8: 2rem;        /* 32px */
+  --space-10: 2.5rem;     /* 40px */
+  --space-12: 3rem;       /* 48px */
+  --space-14: 3.5rem;     /* 56px */
+  --space-16: 4rem;       /* 64px */
+  --space-20: 5rem;       /* 80px */
+  --space-24: 6rem;       /* 96px */
+  --space-32: 8rem;       /* 128px */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     BORDER RADIUS TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.25rem;  /* 20px */
+  --radius-3xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     SHADOW TOKENS — Layered depth system
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.55), 0 12px 24px rgba(0, 0, 0, 0.45);
+
+  /* Glow Shadows — For accent elements */
+  --shadow-glow-sm: 0 0 12px rgba(124, 77, 189, 0.3);
+  --shadow-glow-md: 0 0 20px rgba(124, 77, 189, 0.35), 0 0 40px rgba(124, 77, 189, 0.15);
+  --shadow-glow-lg: 0 0 30px rgba(124, 77, 189, 0.4), 0 0 60px rgba(124, 77, 189, 0.2);
+
+  /* Inner Shadows */
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-inner-lg: inset 0 4px 8px rgba(0, 0, 0, 0.35);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ANIMATION TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Durations */
+  --duration-instant: 50ms;
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-slowest: 500ms;
+
+  /* Easing Functions */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     Z-INDEX TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+  --z-max: 999;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     LAYOUT TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  --container-xs: 20rem;    /* 320px */
+  --container-sm: 24rem;    /* 384px */
+  --container-md: 28rem;    /* 448px */
+  --container-lg: 32rem;    /* 512px */
+  --container-xl: 36rem;    /* 576px */
+  --container-2xl: 42rem;   /* 672px */
+  --container-3xl: 48rem;   /* 768px */
+  --container-4xl: 56rem;   /* 896px */
+  --container-5xl: 64rem;   /* 1024px */
+  --container-6xl: 72rem;   /* 1152px */
+  --container-7xl: 80rem;   /* 1280px */
+  --container-full: 100%;
+
+  /* Sidebar & Panel Widths */
+  --sidebar-collapsed: 4rem;
+  --sidebar-default: 16rem;
+  --sidebar-expanded: 20rem;
+  --panel-sm: 20rem;
+  --panel-md: 28rem;
+  --panel-lg: 36rem;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     COMPONENT-SPECIFIC TOKENS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Buttons */
+  --btn-height-sm: 2rem;
+  --btn-height-md: 2.5rem;
+  --btn-height-lg: 3rem;
+  --btn-padding-sm: var(--space-3);
+  --btn-padding-md: var(--space-4);
+  --btn-padding-lg: var(--space-6);
+
+  /* Inputs */
+  --input-height-sm: 2rem;
+  --input-height-md: 2.5rem;
+  --input-height-lg: 3rem;
+  --input-padding-x: var(--space-3);
+
+  /* Cards */
+  --card-padding: var(--space-5);
+  --card-radius: var(--radius-xl);
+  --card-shadow: var(--shadow-md);
+
+  /* Grid */
+  --grid-gap: var(--space-5);
+  --grid-card-min: 280px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THEME VARIANT: Light Mode (optional future use)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-theme="light"] {
+  --color-bg-base: var(--primitive-obsidian-50);
+  --color-bg-elevated: #ffffff;
+  --color-bg-surface: var(--primitive-obsidian-100);
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: var(--primitive-obsidian-50);
+
+  --color-text-primary: var(--primitive-obsidian-900);
+  --color-text-secondary: var(--primitive-obsidian-600);
+  --color-text-tertiary: var(--primitive-obsidian-500);
+
+  --color-border-subtle: rgba(0, 0, 0, 0.04);
+  --color-border-default: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.12);
+}

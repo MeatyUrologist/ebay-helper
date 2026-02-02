@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eBay Helper — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primitive-obsidian-950: #08080c;
+      --primitive-obsidian-900: #0d0d14;
+      --primitive-obsidian-850: #12121c;
+      --primitive-obsidian-800: #181822;
+      --primitive-obsidian-750: #1e1e2a;
+      --primitive-obsidian-700: #252532;
+      --primitive-obsidian-600: #32324a;
+      --primitive-obsidian-500: #484868;
+      --primitive-obsidian-400: #6a6a8a;
+      --primitive-obsidian-300: #9090a8;
+      --primitive-obsidian-50: #f0f0f6;
+
+      --primitive-violet-700: #4f2d85;
+      --primitive-violet-600: #6038a2;
+      --primitive-violet-500: #7c4dbd;
+      --primitive-violet-400: #9466d4;
+      --primitive-violet-300: #ae85e4;
+
+      --font-family-display: 'Outfit', system-ui, sans-serif;
+      --font-family-body: 'DM Sans', system-ui, sans-serif;
+      --font-family-mono: 'JetBrains Mono', monospace;
+
+      --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family-body);
+      background: var(--primitive-obsidian-950);
+      color: var(--primitive-obsidian-50);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Background effects */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 10%, rgba(96, 56, 162, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 90%, rgba(79, 45, 133, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(124, 77, 189, 0.03) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      max-width: 600px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 77, 189, 0.3), transparent);
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primitive-violet-300);
+      background: rgba(124, 77, 189, 0.15);
+      border: 1px solid rgba(124, 77, 189, 0.25);
+      border-radius: 9999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__badge svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    .hero__title {
+      font-family: var(--font-family-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primitive-obsidian-50) 0%, var(--primitive-violet-300) 50%, var(--primitive-violet-400) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero__subtitle {
+      font-size: 1.25rem;
+      color: var(--primitive-obsidian-300);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero__version {
+      font-family: var(--font-family-mono);
+      font-size: 0.8125rem;
+      color: var(--primitive-obsidian-500);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    .section__title {
+      font-family: var(--font-family-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section__subtitle {
+      color: var(--primitive-obsidian-400);
+      margin-bottom: 2rem;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Link Card */
+    .link-card {
+      display: block;
+      padding: 1.5rem;
+      background: var(--primitive-obsidian-850);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 1rem;
+      text-decoration: none;
+      transition: all 250ms var(--ease-smooth);
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      background: var(--primitive-obsidian-800);
+      border-color: rgba(124, 77, 189, 0.2);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 30px rgba(124, 77, 189, 0.1);
+    }
+
+    .link-card__icon {
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124, 77, 189, 0.1);
+      border-radius: 0.75rem;
+      color: var(--primitive-violet-400);
+      margin-bottom: 1rem;
+      transition: all 200ms var(--ease-smooth);
+    }
+
+    .link-card:hover .link-card__icon {
+      background: rgba(124, 77, 189, 0.2);
+      transform: scale(1.05);
+    }
+
+    .link-card__icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .link-card__title {
+      font-family: var(--font-family-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primitive-obsidian-50);
+      margin-bottom: 0.5rem;
+    }
+
+    .link-card__description {
+      font-size: 0.9375rem;
+      color: var(--primitive-obsidian-400);
+      line-height: 1.5;
+    }
+
+    /* Color Palette */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .palette__group {
+      background: var(--primitive-obsidian-850);
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .palette__header {
+      padding: 1rem;
+      font-family: var(--font-family-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .palette__colors {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .palette__color {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 1rem;
+    }
+
+    .palette__swatch {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .palette__info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .palette__name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--primitive-obsidian-50);
+    }
+
+    .palette__value {
+      font-family: var(--font-family-mono);
+      font-size: 0.6875rem;
+      color: var(--primitive-obsidian-500);
+    }
+
+    /* Typography Showcase */
+    .type-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      background: var(--primitive-obsidian-850);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .type-sample {
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+    }
+
+    .type-sample__label {
+      width: 120px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primitive-obsidian-500);
+      flex-shrink: 0;
+    }
+
+    .type-sample__text {
+      flex: 1;
+    }
+
+    .type-display { font-family: var(--font-family-display); font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .type-heading { font-family: var(--font-family-display); font-size: 1.5rem; font-weight: 600; }
+    .type-body { font-size: 1rem; color: var(--primitive-obsidian-300); }
+    .type-small { font-size: 0.875rem; color: var(--primitive-obsidian-400); }
+    .type-mono { font-family: var(--font-family-mono); font-size: 0.875rem; color: var(--primitive-violet-300); }
+
+    /* Principles */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .principle {
+      padding: 1.5rem;
+      background: var(--primitive-obsidian-850);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .principle__number {
+      font-family: var(--font-family-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primitive-violet-600);
+      margin-bottom: 0.75rem;
+    }
+
+    .principle__title {
+      font-family: var(--font-family-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .principle__description {
+      font-size: 0.9375rem;
+      color: var(--primitive-obsidian-400);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--primitive-obsidian-500);
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .footer a {
+      color: var(--primitive-violet-400);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 4rem 1.5rem 3rem; }
+      .container { padding: 2rem 1.5rem; }
+      .type-sample { flex-direction: column; gap: 0.5rem; }
+      .type-sample__label { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__badge">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+      Design System
+    </div>
+    <h1 class="hero__title">eBay Helper</h1>
+    <p class="hero__subtitle">A sophisticated dark-mode design system built for power sellers. Deep, immersive darkness with violet luminescence.</p>
+    <p class="hero__version">v1.0.0 — Obsidian Luxe</p>
+  </header>
+
+  <main class="container">
+    <!-- Design Principles -->
+    <section class="section">
+      <h2 class="section__title">Design Principles</h2>
+      <p class="section__subtitle">The core philosophies that guide every design decision</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle__number">01</div>
+          <h3 class="principle__title">Content-First Darkness</h3>
+          <p class="principle__description">The interface recedes so user content becomes the star. Dark backgrounds reduce eye strain during extended sessions.</p>
+        </div>
+        <div class="principle">
+          <div class="principle__number">02</div>
+          <h3 class="principle__title">Purposeful Luminescence</h3>
+          <p class="principle__description">Violet accents guide attention without overwhelming. Used sparingly to indicate interactivity and importance.</p>
+        </div>
+        <div class="principle">
+          <div class="principle__number">03</div>
+          <h3 class="principle__title">Quiet Confidence</h3>
+          <p class="principle__description">Every element earns its place. Generous spacing and restrained animation create calm professionalism.</p>
+        </div>
+        <div class="principle">
+          <div class="principle__number">04</div>
+          <h3 class="principle__title">Progressive Disclosure</h3>
+          <p class="principle__description">Information revealed in layers. Overview first, details on demand. Cards contain summaries; expanded states reveal depth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section class="section">
+      <h2 class="section__title">Component Library</h2>
+      <p class="section__subtitle">Production-ready components with full documentation</p>
+      <div class="card-grid">
+        <a href="components/buttons.html" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+          </div>
+          <h3 class="link-card__title">Buttons</h3>
+          <p class="link-card__description">Primary, secondary, ghost, and icon buttons in multiple sizes with loading states.</p>
+        </a>
+        <a href="components/cards.html" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <h3 class="link-card__title">Cards</h3>
+          <p class="link-card__description">Listing cards, stat cards, info cards with badges, hover states, and skeleton loading.</p>
+        </a>
+        <a href="components/forms.html" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="link-card__title">Forms</h3>
+          <p class="link-card__description">Text inputs, selects, checkboxes, toggles, file uploads, and search fields.</p>
+        </a>
+        <a href="components/navigation.html" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+          </div>
+          <h3 class="link-card__title">Navigation</h3>
+          <p class="link-card__description">Top navbar, sidebar, tabs, breadcrumbs, pagination, and dropdown menus.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Documentation -->
+    <section class="section">
+      <h2 class="section__title">Documentation</h2>
+      <p class="section__subtitle">Guides and references for implementation</p>
+      <div class="card-grid">
+        <a href="design-tokens.css" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <h3 class="link-card__title">Design Tokens</h3>
+          <p class="link-card__description">CSS custom properties for colors, typography, spacing, shadows, and animations.</p>
+        </a>
+        <a href="style-guide.md" class="link-card">
+          <div class="link-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="link-card__title">Style Guide</h3>
+          <p class="link-card__description">Comprehensive documentation covering color, typography, spacing, and accessibility.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="section">
+      <h2 class="section__title">Color Palette</h2>
+      <p class="section__subtitle">The Obsidian Luxe color system</p>
+      <div class="palette">
+        <div class="palette__group">
+          <div class="palette__header">Obsidian Scale</div>
+          <div class="palette__colors">
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #08080c;"></div>
+              <div class="palette__info">
+                <div class="palette__name">950 — Base</div>
+                <div class="palette__value">#08080c</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #181822;"></div>
+              <div class="palette__info">
+                <div class="palette__name">800 — Card</div>
+                <div class="palette__value">#181822</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #32324a;"></div>
+              <div class="palette__info">
+                <div class="palette__name">600 — Border</div>
+                <div class="palette__value">#32324a</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #9090a8;"></div>
+              <div class="palette__info">
+                <div class="palette__name">300 — Secondary Text</div>
+                <div class="palette__value">#9090a8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="palette__group">
+          <div class="palette__header">Violet Accent</div>
+          <div class="palette__colors">
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #6038a2;"></div>
+              <div class="palette__info">
+                <div class="palette__name">600 — Primary</div>
+                <div class="palette__value">#6038a2</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #7c4dbd;"></div>
+              <div class="palette__info">
+                <div class="palette__name">500 — Hover</div>
+                <div class="palette__value">#7c4dbd</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #9466d4;"></div>
+              <div class="palette__info">
+                <div class="palette__name">400 — Active</div>
+                <div class="palette__value">#9466d4</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #ae85e4;"></div>
+              <div class="palette__info">
+                <div class="palette__name">300 — Text</div>
+                <div class="palette__value">#ae85e4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="palette__group">
+          <div class="palette__header">Feedback</div>
+          <div class="palette__colors">
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #48bb78;"></div>
+              <div class="palette__info">
+                <div class="palette__name">Success</div>
+                <div class="palette__value">#48bb78</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #ecc94b;"></div>
+              <div class="palette__info">
+                <div class="palette__name">Warning</div>
+                <div class="palette__value">#ecc94b</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #fc8181;"></div>
+              <div class="palette__info">
+                <div class="palette__name">Error</div>
+                <div class="palette__value">#fc8181</div>
+              </div>
+            </div>
+            <div class="palette__color">
+              <div class="palette__swatch" style="background: #63b3ed;"></div>
+              <div class="palette__info">
+                <div class="palette__name">Info</div>
+                <div class="palette__value">#63b3ed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+      <h2 class="section__title">Typography</h2>
+      <p class="section__subtitle">Font families and scale</p>
+      <div class="type-showcase">
+        <div class="type-sample">
+          <span class="type-sample__label">Display</span>
+          <span class="type-sample__text type-display">Obsidian Luxe</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-sample__label">Heading</span>
+          <span class="type-sample__text type-heading">Premium Minimalist Watch</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-sample__label">Body</span>
+          <span class="type-sample__text type-body">The quick brown fox jumps over the lazy dog. A sophisticated dark-mode interface inspired by premium media management platforms.</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-sample__label">Small</span>
+          <span class="type-sample__text type-small">Metadata, timestamps, and secondary information</span>
+        </div>
+        <div class="type-sample">
+          <span class="type-sample__label">Monospace</span>
+          <span class="type-sample__text type-mono">SKU-2847591 | $249.99</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>eBay Helper Design System v1.0 — Built with <a href="style-guide.md">Obsidian Luxe</a></p>
+  </footer>
+</body>
+</html>

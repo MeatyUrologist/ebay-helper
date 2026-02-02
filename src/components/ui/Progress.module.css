@@ -1,0 +1,49 @@
+.container {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.percentage {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primitive-violet-400);
+  font-family: var(--font-family-mono);
+}
+
+.track {
+  width: 100%;
+  background: var(--primitive-obsidian-700);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.track-sm {
+  height: 0.25rem;
+}
+
+.track-md {
+  height: 0.375rem;
+}
+
+.track-lg {
+  height: 0.5rem;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primitive-violet-600) 0%, var(--primitive-violet-400) 100%);
+  border-radius: 9999px;
+  transition: width 300ms var(--ease-smooth);
+}

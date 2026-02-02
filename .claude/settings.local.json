@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run dev)",
+      "Bash(python3:*)",
+      "Bash(unzip:*)",
+      "Bash(timeout 5 cat:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(npm install:*)",
+      "Bash(copy \"C:\\\\claude-code\\\\ebay-helper\\\\docs\\\\template.xlsx\" \"C:\\\\claude-code\\\\ebay-helper\\\\public\\\\template.xlsx\")",
+      "Bash(node scripts/extract-games.js:*)",
+      "Bash(npm run build:*)",
+      "Bash(node scripts/read-example-output.js:*)",
+      "Bash(git config:*)",
+      "Bash(git -C \"C:\\\\claude-code\\\\ebay-helper\" status)",
+      "Bash(git -C \"C:\\\\claude-code\\\\ebay-helper\" add .claude/settings.local.json)"
+    ]
+  }
+}

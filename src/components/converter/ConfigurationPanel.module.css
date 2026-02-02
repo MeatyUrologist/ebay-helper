@@ -1,0 +1,32 @@
+.card {
+  margin-bottom: var(--space-6);
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.apiKeySection {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.apiKeyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--primitive-violet-400);
+  text-decoration: none;
+  margin-top: var(--space-2);
+  transition: color 150ms var(--ease-smooth);
+}
+
+.apiKeyLink:hover {
+  color: var(--primitive-violet-300);
+  text-decoration: underline;
+}

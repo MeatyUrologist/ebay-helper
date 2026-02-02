@@ -1,0 +1,61 @@
+/* Import design tokens */
+@import '../../docs/design/design-tokens.css';
+
+/* Override font families to use Next.js font variables */
+:root {
+  --font-family-display: var(--font-outfit), 'SF Pro Display', system-ui, sans-serif;
+  --font-family-body: var(--font-dm-sans), 'SF Pro Text', system-ui, sans-serif;
+  --font-family-mono: var(--font-jetbrains-mono), 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background ambient glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(96, 56, 162, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(79, 45, 133, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--primitive-violet-500);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

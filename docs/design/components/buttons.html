@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Components — eBay Helper Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       DESIGN TOKENS (Embedded for Standalone Demo)
+       ═══════════════════════════════════════════════════════════════════════ */
+    :root {
+      --primitive-obsidian-950: #08080c;
+      --primitive-obsidian-900: #0d0d14;
+      --primitive-obsidian-850: #12121c;
+      --primitive-obsidian-800: #181822;
+      --primitive-obsidian-750: #1e1e2a;
+      --primitive-obsidian-700: #252532;
+      --primitive-obsidian-600: #32324a;
+      --primitive-obsidian-500: #484868;
+      --primitive-obsidian-400: #6a6a8a;
+      --primitive-obsidian-300: #9090a8;
+      --primitive-obsidian-200: #b8b8c8;
+      --primitive-obsidian-100: #dcdce8;
+      --primitive-obsidian-50: #f0f0f6;
+
+      --primitive-violet-900: #2d1b4e;
+      --primitive-violet-800: #3d2468;
+      --primitive-violet-700: #4f2d85;
+      --primitive-violet-600: #6038a2;
+      --primitive-violet-500: #7c4dbd;
+      --primitive-violet-400: #9466d4;
+      --primitive-violet-300: #ae85e4;
+
+      --color-bg-base: var(--primitive-obsidian-950);
+      --color-bg-surface: var(--primitive-obsidian-850);
+      --color-bg-card: var(--primitive-obsidian-800);
+      --color-text-primary: var(--primitive-obsidian-50);
+      --color-text-secondary: var(--primitive-obsidian-300);
+      --color-text-tertiary: var(--primitive-obsidian-400);
+      --color-text-disabled: var(--primitive-obsidian-600);
+      --color-border-subtle: rgba(255, 255, 255, 0.04);
+      --color-border-default: rgba(255, 255, 255, 0.08);
+
+      --font-family-display: 'Outfit', system-ui, sans-serif;
+      --font-family-body: 'DM Sans', system-ui, sans-serif;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-glow-sm: 0 0 12px rgba(124, 77, 189, 0.3);
+
+      --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BASE STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family-body);
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: var(--space-8);
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(96, 56, 162, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(79, 45, 133, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page-header {
+      max-width: 1200px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .page-title {
+      font-family: var(--font-family-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+      background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--primitive-violet-300) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-description {
+      color: var(--color-text-secondary);
+      font-size: 1.125rem;
+      max-width: 600px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SECTION STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+    .component-section {
+      max-width: 1200px;
+      margin: 0 auto var(--space-12);
+      background: var(--color-bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: var(--space-5) var(--space-6);
+      border-bottom: 1px solid var(--color-border-subtle);
+      background: var(--color-bg-card);
+    }
+
+    .section-title {
+      font-family: var(--font-family-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .section-subtitle {
+      color: var(--color-text-tertiary);
+      font-size: 0.875rem;
+    }
+
+    .section-content {
+      padding: var(--space-6);
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .component-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-label {
+      width: 120px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-tertiary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTON BASE
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-family-body);
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 200ms var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primitive-violet-500);
+      outline-offset: 2px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      transform: none;
+    }
+
+    /* Icon styling */
+    .btn svg {
+      width: 1.125em;
+      height: 1.125em;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTON SIZES
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn-sm {
+      height: 2rem;
+      padding: 0 var(--space-3);
+      font-size: 0.8125rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-md {
+      height: 2.5rem;
+      padding: 0 var(--space-4);
+      font-size: 0.875rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-lg {
+      height: 3rem;
+      padding: 0 var(--space-6);
+      font-size: 1rem;
+      border-radius: var(--radius-lg);
+    }
+
+    /* Icon-only buttons */
+    .btn-icon.btn-sm { width: 2rem; padding: 0; }
+    .btn-icon.btn-md { width: 2.5rem; padding: 0; }
+    .btn-icon.btn-lg { width: 3rem; padding: 0; }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTON VARIANTS
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    /* Primary — Violet filled */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primitive-violet-600) 0%, var(--primitive-violet-700) 100%);
+      color: white;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primitive-violet-500) 0%, var(--primitive-violet-600) 100%);
+      opacity: 0;
+      transition: opacity 200ms var(--ease-smooth);
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary:hover {
+      box-shadow: var(--shadow-md), var(--shadow-glow-sm);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Secondary — Ghost with border */
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primitive-obsidian-750);
+      border-color: var(--primitive-obsidian-600);
+    }
+
+    /* Ghost — No border */
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primitive-obsidian-800);
+      color: var(--color-text-primary);
+    }
+
+    /* Subtle — Light fill */
+    .btn-subtle {
+      background: var(--primitive-obsidian-800);
+      color: var(--color-text-primary);
+    }
+
+    .btn-subtle:hover {
+      background: var(--primitive-obsidian-750);
+    }
+
+    /* Accent — Violet text */
+    .btn-accent {
+      background: rgba(124, 77, 189, 0.1);
+      color: var(--primitive-violet-300);
+      border: 1px solid rgba(124, 77, 189, 0.2);
+    }
+
+    .btn-accent:hover {
+      background: rgba(124, 77, 189, 0.2);
+      border-color: rgba(124, 77, 189, 0.3);
+    }
+
+    /* Danger — Red accent */
+    .btn-danger {
+      background: rgba(252, 129, 129, 0.1);
+      color: #fc8181;
+      border: 1px solid rgba(252, 129, 129, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: rgba(252, 129, 129, 0.2);
+      border-color: rgba(252, 129, 129, 0.3);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTON GROUP
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn-group {
+      display: inline-flex;
+    }
+
+    .btn-group .btn {
+      border-radius: 0;
+    }
+
+    .btn-group .btn:first-child {
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .btn-group .btn:last-child {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .btn-group .btn:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LOADING STATE
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn-loading {
+      pointer-events: none;
+    }
+
+    .btn-loading .btn-text {
+      opacity: 0;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 1.125em;
+      height: 1.125em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CODE BLOCK
+       ═══════════════════════════════════════════════════════════════════════ */
+    .code-block {
+      background: var(--primitive-obsidian-900);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+      color: var(--primitive-violet-300);
+    }
+
+    .code-block .tag { color: #fc8181; }
+    .code-block .attr { color: #f6ad55; }
+    .code-block .string { color: #48bb78; }
+    .code-block .comment { color: var(--primitive-obsidian-500); }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      body { padding: var(--space-4); }
+      .row-label { width: 100%; margin-bottom: var(--space-2); }
+      .component-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 class="page-title">Button Components</h1>
+    <p class="page-description">Interactive button components with multiple variants, sizes, and states. Designed for clarity and delight.</p>
+  </header>
+
+  <!-- Variants Section -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Button Variants</h2>
+      <p class="section-subtitle">Different visual styles for various contexts and hierarchy levels</p>
+    </header>
+    <div class="section-content">
+      <div class="component-row">
+        <span class="row-label">Primary</span>
+        <button class="btn btn-primary btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>Upload</span>
+        </button>
+        <button class="btn btn-primary btn-md">Create Listing</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Secondary</span>
+        <button class="btn btn-secondary btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+          <span>Add Item</span>
+        </button>
+        <button class="btn btn-secondary btn-md">Cancel</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Ghost</span>
+        <button class="btn btn-ghost btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="btn btn-ghost btn-md">View Details</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Subtle</span>
+        <button class="btn btn-subtle btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          <span>Filter</span>
+        </button>
+        <button class="btn btn-subtle btn-md">Sort</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Accent</span>
+        <button class="btn btn-accent btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          <span>Featured</span>
+        </button>
+        <button class="btn btn-accent btn-md">Promote</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Danger</span>
+        <button class="btn btn-danger btn-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span>Delete</span>
+        </button>
+        <button class="btn btn-danger btn-md">Remove</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizes Section -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Button Sizes</h2>
+      <p class="section-subtitle">Three size options for different UI densities</p>
+    </header>
+    <div class="section-content">
+      <div class="component-row">
+        <span class="row-label">Small (32px)</span>
+        <button class="btn btn-primary btn-sm">Small Button</button>
+        <button class="btn btn-secondary btn-sm">Small</button>
+        <button class="btn btn-ghost btn-sm">Small</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Medium (40px)</span>
+        <button class="btn btn-primary btn-md">Medium Button</button>
+        <button class="btn btn-secondary btn-md">Medium</button>
+        <button class="btn btn-ghost btn-md">Medium</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Large (48px)</span>
+        <button class="btn btn-primary btn-lg">Large Button</button>
+        <button class="btn btn-secondary btn-lg">Large</button>
+        <button class="btn btn-ghost btn-lg">Large</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- States Section -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Button States</h2>
+      <p class="section-subtitle">Interactive and disabled states</p>
+    </header>
+    <div class="section-content">
+      <div class="component-row">
+        <span class="row-label">Default</span>
+        <button class="btn btn-primary btn-md">Default</button>
+        <button class="btn btn-secondary btn-md">Default</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Disabled</span>
+        <button class="btn btn-primary btn-md" disabled>Disabled</button>
+        <button class="btn btn-secondary btn-md" disabled>Disabled</button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Loading</span>
+        <button class="btn btn-primary btn-md btn-loading">
+          <span class="btn-text">Loading</span>
+        </button>
+        <button class="btn btn-secondary btn-md btn-loading">
+          <span class="btn-text">Loading</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Icon Buttons Section -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Icon Buttons</h2>
+      <p class="section-subtitle">Square buttons for icon-only actions</p>
+    </header>
+    <div class="section-content">
+      <div class="component-row">
+        <span class="row-label">Small</span>
+        <button class="btn btn-primary btn-sm btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <button class="btn btn-secondary btn-sm btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-sm btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button class="btn btn-subtle btn-sm btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+        </button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Medium</span>
+        <button class="btn btn-primary btn-md btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <button class="btn btn-secondary btn-md btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-md btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button class="btn btn-subtle btn-md btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+        </button>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">Large</span>
+        <button class="btn btn-primary btn-lg btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        </button>
+        <button class="btn btn-secondary btn-lg btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button class="btn btn-subtle btn-lg btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Button Group Section -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Button Groups</h2>
+      <p class="section-subtitle">Connected buttons for related actions</p>
+    </header>
+    <div class="section-content">
+      <div class="component-row">
+        <span class="row-label">Segmented</span>
+        <div class="btn-group">
+          <button class="btn btn-subtle btn-md">Grid</button>
+          <button class="btn btn-subtle btn-md">List</button>
+          <button class="btn btn-subtle btn-md">Table</button>
+        </div>
+      </div>
+
+      <div class="component-row">
+        <span class="row-label">With Icons</span>
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-md btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </button>
+          <button class="btn btn-secondary btn-md btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Example -->
+  <section class="component-section">
+    <header class="section-header">
+      <h2 class="section-title">Usage Example</h2>
+      <p class="section-subtitle">HTML markup for button components</p>
+    </header>
+    <div class="section-content">
+      <div class="code-block">
+        <code>
+<span class="comment">&lt;!-- Primary button with icon --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="string">"btn btn-primary btn-md"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;svg</span> <span class="attr">...</span><span class="tag">&gt;</span>...<span class="tag">&lt;/svg&gt;</span>
+  <span class="tag">&lt;span&gt;</span>Upload<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Secondary button --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="string">"btn btn-secondary btn-md"</span><span class="tag">&gt;</span>Cancel<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Icon-only button --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="string">"btn btn-ghost btn-md btn-icon"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;svg</span> <span class="attr">...</span><span class="tag">&gt;</span>...<span class="tag">&lt;/svg&gt;</span>
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Loading state --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="string">"btn btn-primary btn-md btn-loading"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="string">"btn-text"</span><span class="tag">&gt;</span>Saving...<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/button&gt;</span>
+        </code>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

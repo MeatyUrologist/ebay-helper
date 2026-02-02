@@ -1,0 +1,102 @@
+.container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.manaSymbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--color);
+  transform: rotate(var(--rotation)) translateY(-45px) rotate(calc(-1 * var(--rotation)));
+  animation: pulse 1s ease-in-out infinite, fadeIn 0.3s ease-out calc(var(--delay)) both;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: rotate(var(--rotation)) translateY(-45px) rotate(calc(-1 * var(--rotation))) scale(1); }
+  50% { transform: rotate(var(--rotation)) translateY(-45px) rotate(calc(-1 * var(--rotation))) scale(1.15); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: rotate(var(--rotation)) translateY(-30px) rotate(calc(-1 * var(--rotation))) scale(0); }
+  to { opacity: 1; }
+}
+
+.manaIcon {
+  width: 18px;
+  height: 18px;
+  color: rgba(0, 0, 0, 0.6);
+  animation: counterRotate 4s linear infinite;
+}
+
+@keyframes counterRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.star {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+  animation: starPulse 1.5s ease-in-out infinite, starFadeIn 0.5s ease-out 0.5s both;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  50% { transform: scale(1.1) rotate(180deg); box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+}
+
+@keyframes starFadeIn {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
